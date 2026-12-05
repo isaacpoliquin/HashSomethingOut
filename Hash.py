@@ -59,11 +59,13 @@ for movie in movies[:4]:
 
 
 table = []
+table2 = []
 
 for i in range(20000):
     table.append("None")
+    table2.append("None")
 
-#gotta make hash function now. Linear Probing
+#Movie Title Hash Table Construction
 
 collisions = 0
 empty_slots = 0
@@ -72,7 +74,7 @@ start = time.perf_counter()
 for i in range(len(movies)):
     hvalue = 0
     # print(movies[i]['movie_title'])
-    #Hash function: add the askii values of the characters in the title, multiply by 10, then modulu by size of the table
+    #Hash function: add the askii values of the characters in the title, multiply by 10, then modulo by size of the table
     for char in movies[i]['movie_title']:
         hvalue += ord(char)
     hvalue = hvalue * 10
@@ -92,8 +94,40 @@ for i in range(len(movies)):
 
 end = time.perf_counter()
 
+#Movie Quote Hash Table Construction
+
+collisions2 = 0
+empty_slots2 = 0
+start2 = time.perf_counter()
+
+for i in range(len(movies)):
+    hvalue = 0
+    #Hash function: add the askii values of the characters in the title, multiply by 10, then modulo by size of the table
+    for char in movies[i]['quote']:
+        hvalue += ord(char)
+    hvalue = hvalue * 10
+    hvalue = hvalue % len(table2)
+
+    check = True
+
+    while(check):
+        if table2[hvalue] == "None":
+            table2[hvalue] = movies[i]
+            check = False
+        else:
+            collisions2 += 1 
+            hvalue += 1
+
+end2 = time.perf_counter()
+
 for i in range(len(table)):
     if table[i] == "None":
         empty_slots += 1
 
-print(f"Amount of Wasted Space: {empty_slots}\nNumber of Collisions: {collisions}\nTime Taken to Construct Hash Table = {end-start}")
+for i in range(len(table2)):
+    if table2[i] == "None":
+        empty_slots2 += 1
+
+print(f"MOVIE TITLE TABLE\nAmount of Wasted Space: {empty_slots}\nNumber of Collisions: {collisions}\nTime Taken to Construct Hash Table = {end-start}")
+print(f"\nQUOTE TABLE\nAmount of Wasted Space: {empty_slots2}\nNumber of Collisions: {collisions2}\nTime Taken to Construct Hash Table = {end2-start2}")
+
