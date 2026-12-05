@@ -3,6 +3,7 @@
 #               I did not finish in time. All it does is read in the movies
 #               and print the first four. This will be revised.
 
+import time
 
 categories = ["movie_title","genre","release_date","director","box_office_revenue","rating","duration_minutes","production_company","quote"]
 
@@ -55,26 +56,44 @@ movies = parse_movies("MOCK_DATA.csv")
 for movie in movies[:4]:
     print(movie)
 
-# def createMovie(title, genre, rating, munny, company, quote, producer):
-#     movie = {
-#         "title": title,
-#         "genre": genre, 
-#         "rating": rating,
-#         "money": munny, 
-#         "company": company,
-#         "quote": quote, 
-#         "producer": producer
-#     }
-#     return movie
 
-# movieToAdd = createMovie("lkafdjka", "fj;dsafh", "lakfja", "al;dksfj", "kalsdjf;", "dakl;sfj", "oiads")
 
-# key = hashValue(movieToAdd["title"])
-# # put into title hash table 
+table = []
 
-# key = hashvalue(movieToAdd["quote"])
-# # put into the quote has table
+for i in range(20000):
+    table.append("None")
 
-# #then modulo the key
+#gotta make hash function now. Linear Probing
 
-# #make the hash table just a list
+collisions = 0
+empty_slots = 0
+start = time.perf_counter()
+
+for i in range(len(movies)):
+    hvalue = 0
+    # print(movies[i]['movie_title'])
+    #Hash function: add the askii values of the characters in the title, multiply by 10, then modulu by size of the table
+    for char in movies[i]['movie_title']:
+        hvalue += ord(char)
+    hvalue = hvalue * 10
+    hvalue = hvalue % len(table)
+
+    # print(hvalue)
+
+    check = True
+
+    while(check):
+        if table[hvalue] == "None":
+            table[hvalue] = movies[i]
+            check = False
+        else:
+            collisions += 1 
+            hvalue += 1
+
+end = time.perf_counter()
+
+for i in range(len(table)):
+    if table[i] == "None":
+        empty_slots += 1
+
+print(f"Amount of Wasted Space: {empty_slots}\nNumber of Collisions: {collisions}\nTime Taken to Construct Hash Table = {end-start}")
