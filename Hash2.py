@@ -1,7 +1,7 @@
 # Name: Isaac Poliquin
 # Description: This hash table uses the same hash function as the first hash table.
 #              The only difference is that this one uses the linked list method instead of linear probling. 
-#              I also changed the size of the tables to 3000 instead of 20000 to minimize empty spaces. 
+#              I also changed the size of the tables to 3000 instead of 20000 to minimize empty spaces.  
 
 import time
 
