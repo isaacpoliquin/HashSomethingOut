@@ -1,5 +1,6 @@
 # HashSomethingOut
 Hash Table Homework Assignment for COS 226
+
 Wasted space in order of best to worst:
 Hash 4, Hash 2, Hash 3, Hash 1, Hash 5
 
