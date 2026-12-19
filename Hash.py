@@ -1,7 +1,17 @@
 # Name: Isaac Poliquin
-# Description: This assignment is a work in progress. 
-#               I did not finish in time. All it does is read in the movies
-#               and print the first four. This will be revised.
+# Description: For this first attempt, I used linear probing. My hash function works by finding the askii values of each character in the title of the movie, multiplying that number by 10, and then mod by the length of the table to make sure it fits inside the table. I chose this because it's the simplest idea I could think of. 
+# I also experimented with the size of the hash table itself. If I make it larger than the total amount of movies, it adds a bunch of wasted space but makes the process much faster. I chose the table to be size 20000, which is 5000 more than the size of the table, after some brief experimentation. 
+# MOVIE TITLE TABLE
+# Amount of Wasted Space: 5000
+# Number of Collisions: 1089483
+# Time Taken to Construct Hash Table = 0.31681799999205396
+
+# QUOTE TABLE
+# Amount of Wasted Space: 5000
+# Number of Collisions: 1974796
+# Time Taken to Construct Hash Table = 1.5853955000056885
+# As you can see, there were tons of collisions, so there is lots of room for improvement here.
+
 
 import time
 
